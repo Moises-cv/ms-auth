@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+	<springProperty scope="context" name="profile" source="spring.profiles.active"/>
+	<springProperty scope="context" name="projectName" source="project.name"/>
+	<statusListener class="ch.qos.logback.core.status.NopStatusListener"/>
+	<include resource="org/springframework/boot/logging/logback/defaults.xml"/>
+
+	<appender name="CONSOLE_LOCAL" class="ch.qos.logback.core.ConsoleAppender">
+		<encoder>
+			<pattern>%d{yyyy-MM-dd HH:mm:ss} %-5level %logger{36} - %msg %ex%n</pattern>
+		</encoder>
+	</appender>
+
+	<springProfile name="local">
+		<root level="INFO">
+			<appender-ref ref="CONSOLE_LOCAL" />
+		</root>
+	</springProfile>
+
+</configuration>
